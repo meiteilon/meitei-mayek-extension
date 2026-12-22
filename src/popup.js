@@ -130,15 +130,15 @@ function renderModePreview() {
   modePreview.textContent = "";
 
   if (settings.mode === "replace") {
+    const orig = document.createElement("span");
+    orig.textContent = PREVIEW_WORD_MAYEK;
+    const arrow = document.createElement("span");
+    arrow.className = "preview-arrow";
+    arrow.textContent = "\u2192";
     const word = document.createElement("span");
     word.className = "preview-replace";
     word.textContent = rom;
-    const arrow = document.createElement("span");
-    arrow.className = "preview-arrow";
-    arrow.textContent = "point ->";
-    const orig = document.createElement("span");
-    orig.textContent = PREVIEW_WORD_MAYEK;
-    modePreview.append(word, arrow, orig);
+    modePreview.append(orig, arrow, word);
   } else if (settings.mode === "ruby") {
     const ruby = document.createElement("ruby");
     ruby.className = "preview-ruby";
@@ -160,7 +160,7 @@ function renderModePreview() {
     orig.textContent = PREVIEW_WORD_MAYEK;
     const arrow = document.createElement("span");
     arrow.className = "preview-arrow";
-    arrow.textContent = "->";
+    arrow.textContent = "\u2192";
     const tip = document.createElement("span");
     tip.className = "preview-tip-pill";
     tip.textContent = rom;
