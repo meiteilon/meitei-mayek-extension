@@ -142,6 +142,14 @@ test("integrates with @meiteilon/meitei-mayek across anapStyle variants and roun
     assert.equal(transliterateScratchpadLatin(romAa), word);
     assert.equal(transliterateScratchpadLatin(romMacron), word);
   }
+
+  // Medial r/s clusters and post-vowel Nung (0.2.2+).
+  assert.equal(transliterateToLatin("ꯁꯔꯀꯔꯒꯤ"), "sarkargi");
+  assert.equal(transliterateToLatin("ꯁꯔꯀꯥꯔꯒꯤ", { anapStyle: "a" }), "sarkargi");
+  assert.equal(transliterateToLatin("ꯕ꯭ꯔꯤꯇꯤꯁꯀꯤ"), "britiski");
+  assert.equal(transliterateToLatin("ꯕ꯭ꯔꯤꯇꯤꯁꯅ"), "britisna");
+  assert.equal(transliterateToLatin("ꯏꯪ"), "ing");
+  assert.equal(transliterateToLatin("ꯏꯪꯂꯤꯁ"), "inglis");
 });
 
 test("uses @meiteilon/meitei-mayek script helpers for detection and word tokenization", () => {
