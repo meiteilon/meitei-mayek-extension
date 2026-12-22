@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Meitei Mayek Reader</title>
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <img class="hero-icon" src="icons/icon128.png" alt="" width="56" height="56" />
+        <div>
+          <h1>Meitei Mayek Reader is ready</h1>
+          <p class="lead">
+            Read Meitei Mayek webpages in English letters, and convert text both ways offline in Chrome.
+          </p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a
+          class="btn-primary"
+          href="https://mni.wikipedia.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Manipuri Wikipedia
+        </a>
+        <a
+          class="btn-secondary"
+          href="https://mni.wiktionary.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Manipuri Wiktionary
+        </a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="step-badge">Step 1</div>
+        <h2>Pin the icon to your top bar</h2>
+        <p class="desc">
+          Chrome hides new extension icons inside the puzzle-piece menu at the top right. Pin it once so it is always one click away.
+        </p>
+
+        <div class="pin-diagram" aria-label="How to pin the extension icon in Chrome">
+          <div class="chrome-bar">
+            <span class="url-pill">mni.wikipedia.org</span>
+            <span class="toolbar-slot highlight-puzzle" title="Extensions puzzle icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="pin-menu">
+            <div class="pin-row">
+              <img src="icons/icon48.png" alt="" width="20" height="20" class="pin-mini-icon" />
+              <span class="pin-name">Meitei Mayek Reader</span>
+              <span class="pin-btn-mock">Pin</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="steps-list">
+          <li>Click the <strong>puzzle-piece icon</strong> in the top-right corner of Chrome.</li>
+          <li>Find <strong>Meitei Mayek Reader</strong> and click the <strong>pin icon</strong> next to it.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <div class="step-badge">Step 2</div>
+        <h2>Choose how you like to read</h2>
+        <p class="desc">
+          Try each option below. Your choice is saved automatically for websites you visit.
+        </p>
+
+        <div class="mode-buttons" id="demoModeButtons" role="group" aria-label="Display mode preview">
+          <button type="button" class="mode-btn" data-mode="replace" aria-pressed="true">
+            <strong>Replace</strong>
+            <span>Swap to English</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="ruby" aria-pressed="false">
+            <strong>Above</strong>
+            <span>Above each word</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="inline" aria-pressed="false">
+            <strong>Beside</strong>
+            <span>Next to each word</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="hover" aria-pressed="false">
+            <strong>Hover</strong>
+            <span>Point at word</span>
+          </button>
+        </div>
+
+        <div class="demo-box" id="demoBox" aria-live="polite"></div>
+        <p class="demo-caption" id="demoCaption">
+          Point your mouse over any word above to see the original Meitei Mayek.
+        </p>
+      </section>
+
+      <section class="card card-full">
+        <div class="step-badge">Step 3</div>
+        <h2>Using it on any website</h2>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <h3>Automatic on Wikipedia &amp; Wiktionary</h3>
+            <p>
+              Open any page on <strong>mni.wikipedia.org</strong> or <strong>mni.wiktionary.org</strong> and English readings appear automatically.
+            </p>
+          </div>
+          <div class="tip-item">
+            <h3>One click on other sites</h3>
+            <p>
+              On Facebook, news sites, or blogs, click the pinned icon at the top of Chrome and click <strong>Read this page</strong>.
+            </p>
+          </div>
+          <div class="tip-item">
+            <h3>Converter works anywhere</h3>
+            <p>
+              Open the <strong>Converter</strong> tab inside the icon anytime to convert text between English letters and Meitei Mayek, even for PDFs or messages.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>100% private and offline</span>
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://meiteilon.org" target="_blank" rel="noopener noreferrer">meiteilon.org</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://meiteilon.org/privacy/chrome-extension" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+    </footer>
+  </div>
+
+  <div id="demoTooltip" class="demo-tooltip" role="tooltip"></div>
+  <script src="welcome.js"></script>
+</body>
+</html>

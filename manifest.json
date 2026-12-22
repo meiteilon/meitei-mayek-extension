@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Meitei Mayek Reader",
+  "version": "1.0.0",
+  "description": "Read Meitei Mayek webpages in English letters with four display modes, a movable bar, and a two-way converter.",
+  "homepage_url": "https://meiteilon.org",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Meitei Mayek Reader",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mni.wikipedia.org/*",
+        "https://mni.m.wikipedia.org/*",
+        "https://mni.wiktionary.org/*",
+        "https://mni.m.wiktionary.org/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/NotoSansMeeteiMayek.woff2"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

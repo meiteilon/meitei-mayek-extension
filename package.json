@@ -1,0 +1,41 @@
+{
+  "name": "meitei-mayek-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read Meitei Mayek webpages in English letters with four display modes, a floating bar, and a two-way converter.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "keywords": [
+    "chrome-extension",
+    "meitei-mayek",
+    "meetei-mayek",
+    "meiteilon",
+    "manipuri",
+    "transliteration",
+    "unicode",
+    "mni"
+  ],
+  "homepage": "https://meiteilon.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meiteilon/meitei-mayek-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/meiteilon/meitei-mayek-extension/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "package:zip": "npm run build && node scripts/package-zip.mjs"
+  },
+  "dependencies": {
+    "@meiteilon/meitei-mayek": "^0.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4"
+  }
+}

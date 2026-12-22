@@ -1,0 +1,178 @@
+/* Meitei Mayek Reader - Content Script Styles */
+
+:root {
+  --mmr-rom-text: #134e6f;
+  --mmr-rom-bg: #e5f3f8;
+  --mmr-rom-bg-hover: #cde6f1;
+  --mmr-rom-border: #b8d8e8;
+  --mmr-toast-bg: #14221a;
+  --mmr-toast-text: #eaf3ed;
+  --mmr-tip-bg: #14221a;
+  --mmr-tip-text: #f4faf6;
+  --mmr-tip-border: rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os,
+  html[data-theme="dark"] {
+    --mmr-rom-text: #8cd4eb;
+    --mmr-rom-bg: #122833;
+    --mmr-rom-bg-hover: #1a3a4a;
+    --mmr-rom-border: #254e61;
+    --mmr-tip-bg: #1c2e24;
+    --mmr-tip-text: #f4faf6;
+    --mmr-tip-border: rgba(255, 255, 255, 0.22);
+  }
+}
+
+html.skin-theme-clientpref-night,
+html[data-theme="dark"] {
+  --mmr-rom-text: #8cd4eb;
+  --mmr-rom-bg: #122833;
+  --mmr-rom-bg-hover: #1a3a4a;
+  --mmr-rom-border: #254e61;
+  --mmr-tip-bg: #1c2e24;
+  --mmr-tip-text: #f4faf6;
+  --mmr-tip-border: rgba(255, 255, 255, 0.22);
+}
+
+/* Ruby (Above) Mode */
+ruby.mayek-reader-ruby {
+  ruby-position: over;
+  ruby-align: center;
+  line-height: 2.05;
+}
+
+rt.mayek-reader-rt {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.68em;
+  letter-spacing: 0.01em;
+  color: var(--mmr-rom-text);
+  background: var(--mmr-rom-bg);
+  border: 1px solid var(--mmr-rom-border);
+  border-radius: 3px;
+  padding: 0 3px;
+  margin-bottom: 1px;
+  user-select: none;
+}
+
+/* Inline (Beside) Mode */
+span.mayek-reader-inline {
+  display: inline;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.8em;
+  color: var(--mmr-rom-text);
+  background: var(--mmr-rom-bg);
+  border: 1px solid var(--mmr-rom-border);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-left: 3px;
+  user-select: none;
+}
+
+/* Replace Mode (upright text for comfortable long-form reading) */
+span.mayek-reader-replace {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-style: normal;
+  color: var(--mmr-rom-text);
+  background: var(--mmr-rom-bg);
+  border-bottom: 1px dotted var(--mmr-rom-border);
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 0.12s ease;
+}
+
+a span.mayek-reader-replace {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+
+span.mayek-reader-replace:hover {
+  background: var(--mmr-rom-bg-hover);
+  border-bottom-style: solid;
+}
+
+/* Hover Mode (keep original page text visually untouched until pointed at) */
+span.mayek-reader-hover {
+  color: inherit;
+  background: transparent;
+  border-radius: 3px;
+  transition: background-color 0.1s ease;
+}
+
+span.mayek-reader-hover:hover {
+  background: var(--mmr-rom-bg);
+}
+
+/* Hover tooltip (original Mayek in Replace Mode, English letters in Hover Mode) */
+#mayek-reader-tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 16px));
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--mmr-tip-border);
+  background: var(--mmr-tip-bg);
+  color: var(--mmr-tip-text);
+  font-family: "Noto Sans Meetei Mayek", "Nirmala UI", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  direction: ltr;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.1s ease;
+}
+
+#mayek-reader-tooltip.is-romanized {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+#mayek-reader-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Floating status toast when cycling modes or hiding the floating bar */
+#mayek-reader-toast {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  max-width: min(380px, calc(100vw - 36px));
+  background: var(--mmr-toast-bg);
+  color: var(--mmr-toast-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 14px;
+  border-radius: 9px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+#mayek-reader-toast.is-visible {
+  opacity: 1;
+}

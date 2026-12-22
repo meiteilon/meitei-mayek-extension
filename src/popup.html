@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meitei Mayek Reader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <img class="brand-mark" src="icons/icon48.png" alt="" width="30" height="30" />
+        <div class="brand-copy">
+          <h1>Meitei Mayek Reader</h1>
+          <p class="subtitle">Read Meitei Mayek in English letters</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="header-guide-btn"
+        id="headerGuideBtn"
+        title="Open Welcome guide"
+        aria-label="Open Welcome guide"
+      >
+        Guide
+      </button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Extension views">
+      <button
+        type="button"
+        class="tab-btn active"
+        id="tabPageBtn"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panelPage"
+      >
+        Read page
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        id="tabConverterBtn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panelConverter"
+      >
+        Converter
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- TAB 1: READ PAGE -->
+    <div id="panelPage" class="tab-panel" role="tabpanel" aria-labelledby="tabPageBtn">
+      <section class="panel action-panel" id="actionPanel">
+        <div class="action-top-row" id="activeControlsRow" hidden>
+          <div class="action-status-line">
+            <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+            <strong class="action-title" id="actionTitle">Reading this page</strong>
+          </div>
+          <div class="seg-toggle" role="group" aria-label="Page reading on or off">
+            <button type="button" class="seg-btn" id="pageOnBtn" aria-pressed="true">On</button>
+            <button type="button" class="seg-btn" id="pageOffBtn" aria-pressed="false">Off</button>
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" id="applyTabBtn">Read this page</button>
+
+        <p class="status-text" id="statusText" role="status" aria-live="polite">
+          Click once to show English letters on this page. Runs automatically on Manipuri Wikipedia.
+        </p>
+
+        <div class="recovery-actions" id="recoveryActions" hidden>
+          <button type="button" class="secondary-btn" id="openWikiBtn" hidden>
+            Open Manipuri Wikipedia
+          </button>
+          <button type="button" class="secondary-btn" id="openSettingsBtn" hidden>
+            Open extension settings
+          </button>
+          <button type="button" class="secondary-btn" id="goConverterBtn" hidden>
+            Open Converter
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" id="modePanel">
+        <div class="label-row">
+          <span class="label">How to show English</span>
+          <span class="shortcut" id="shortcutBadge" title="Keyboard shortcut on active pages">Shortcut: Alt+M</span>
+        </div>
+
+        <div class="preview-strip" id="modePreview" aria-label="Display mode preview"></div>
+
+        <div class="mode-grid" id="modeButtons" role="group" aria-label="Display mode">
+          <button type="button" class="mode-btn" data-mode="replace" aria-pressed="true">
+            <strong>Replace</strong>
+            <span>Swap to English</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="ruby" aria-pressed="false">
+            <strong>Above</strong>
+            <span>Above each word</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="inline" aria-pressed="false">
+            <strong>Beside</strong>
+            <span>Next to each word</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="hover" aria-pressed="false">
+            <strong>Hover</strong>
+            <span>Point at word</span>
+          </button>
+        </div>
+        <p class="panel-footnote" id="modeTip">
+          Point your mouse over any word to see the original Meitei Mayek.
+        </p>
+      </section>
+
+      <details class="more-options" id="moreOptions">
+        <summary class="more-summary">
+          <span>More options &amp; help</span>
+          <span class="more-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+
+        <div class="more-body">
+          <section class="sub-panel">
+            <div class="label-row">
+              <span class="label">Long &ldquo;a&rdquo; spelling (<span class="mayek-inline">ꯀꯥ</span>)</span>
+            </div>
+            <div class="mode-grid mode-grid-3" id="longAButtons" role="group" aria-label="Long a spelling style">
+              <button type="button" class="mode-btn compact-btn" data-long-a="aa" aria-pressed="true">
+                <strong>aa</strong>
+                <span>leibaak</span>
+              </button>
+              <button type="button" class="mode-btn compact-btn" data-long-a="macron" aria-pressed="false">
+                <strong>&#257;</strong>
+                <span>leib&#257;k</span>
+              </button>
+              <button type="button" class="mode-btn compact-btn" data-long-a="a" aria-pressed="false">
+                <strong>a</strong>
+                <span>leibak</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="sub-panel">
+            <div class="label-row">
+              <span class="label">Floating bar on page</span>
+            </div>
+            <p class="panel-hint">
+              Movable bar in the corner of the page. Drag its top edge to move it.
+            </p>
+            <div class="mode-grid mode-grid-3" id="paneModeButtons" role="group" aria-label="Floating bar on page">
+              <button type="button" class="mode-btn compact-btn" data-pane-mode="compact" aria-pressed="true">
+                <strong>Compact</strong>
+                <span>Quick controls</span>
+              </button>
+              <button type="button" class="mode-btn compact-btn" data-pane-mode="expanded" aria-pressed="false">
+                <strong>Expanded</strong>
+                <span>With converter</span>
+              </button>
+              <button type="button" class="mode-btn compact-btn" data-pane-mode="closed" aria-pressed="false">
+                <strong>Hidden</strong>
+                <span>Top bar icon only</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="sub-panel help-panel">
+            <div class="label-row">
+              <span class="label">Quick help</span>
+              <button type="button" class="link-btn" id="openWelcomeBtn">Welcome guide</button>
+            </div>
+            <ul class="help-list">
+              <li><strong>Other websites:</strong> Click <strong>Read this page</strong> whenever you open a new page on Facebook, news sites, or blogs.</li>
+              <li><strong>Text inside pictures or PDFs:</strong> Browser readers cannot change images or PDFs. Copy text into the <strong>Converter</strong> tab instead.</li>
+              <li><strong>Seeing empty boxes (&#9633;&#9633;)?</strong> Choose <strong>Replace</strong> mode to read in English letters.</li>
+              <li><strong>Shortcut:</strong> Press <code id="helpShortcut">Alt+M</code> on active pages to switch modes.</li>
+            </ul>
+          </section>
+        </div>
+      </details>
+    </div>
+
+    <!-- TAB 2: CONVERTER -->
+    <div id="panelConverter" class="tab-panel" role="tabpanel" aria-labelledby="tabConverterBtn" hidden>
+      <section class="panel converter-panel">
+        <div class="label-row">
+          <span class="label">Two-way converter</span>
+          <div class="label-actions">
+            <button type="button" class="link-btn" id="scratchExampleBtn">Try example</button>
+            <button type="button" class="link-btn" id="scratchClearBtn" disabled>Clear</button>
+          </div>
+        </div>
+        <p class="panel-hint">
+          Converts sound spelling between scripts (not a dictionary translator).
+        </p>
+
+        <div class="scratch-block">
+          <div class="scratch-header">
+            <label for="scratchLatin">Meiteilon in English letters</label>
+            <button type="button" class="mini-btn" id="copyLatinBtn" disabled>Copy</button>
+          </div>
+          <textarea
+            id="scratchLatin"
+            rows="3"
+            placeholder="Type Manipuri in English letters (e.g., khurumjari, meiteilon)..."
+          ></textarea>
+        </div>
+
+        <div class="mismatch-notice" id="mismatchNotice" role="status" aria-live="polite" hidden>
+          <span id="mismatchText"></span>
+          <button type="button" class="mini-btn" id="mismatchFixBtn" hidden>Convert</button>
+        </div>
+
+        <div class="scratch-divider" aria-hidden="true">
+          <span>&#8645; Updates both ways</span>
+        </div>
+
+        <div class="scratch-block">
+          <div class="scratch-header">
+            <label for="scratchMayek">Meitei Mayek</label>
+            <button type="button" class="mini-btn" id="copyMayekBtn" disabled>Copy</button>
+          </div>
+          <textarea
+            id="scratchMayek"
+            class="mayek-textarea"
+            rows="3"
+            placeholder="Type or paste Meitei Mayek (e.g., ꯃꯩꯇꯩꯂꯣꯟ, ꯂꯩꯕꯥꯛ)..."
+          ></textarea>
+        </div>
+
+        <div class="converter-footer-row">
+          <span class="converter-opt-label">Long &ldquo;a&rdquo; (<span class="mayek-inline">ꯀꯥ</span>):</span>
+          <div class="seg-toggle" id="converterLongAButtons" role="group" aria-label="Long a spelling">
+            <button type="button" class="seg-btn" data-long-a="aa" aria-pressed="true">aa</button>
+            <button type="button" class="seg-btn" data-long-a="macron" aria-pressed="false">&#257;</button>
+            <button type="button" class="seg-btn" data-long-a="a" aria-pressed="false">a</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a href="https://meiteilon.org" target="_blank" rel="noopener noreferrer">meiteilon.org</a>
+    <span aria-hidden="true">&middot;</span>
+    <span>Private</span>
+    <span aria-hidden="true">&middot;</span>
+    <span>Works offline</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
