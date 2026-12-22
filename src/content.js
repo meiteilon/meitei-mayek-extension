@@ -261,7 +261,7 @@ function buildPaneStyles(fontFaceCss) {
     --rom-border: #b8d8e8;
     --shadow: 0 10px 28px rgba(10, 26, 17, 0.22);
 
-    width: 274px;
+    width: 280px;
     background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
@@ -370,6 +370,7 @@ function buildPaneStyles(fontFaceCss) {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
   }
 
   .title {
@@ -377,6 +378,8 @@ function buildPaneStyles(fontFaceCss) {
     font-weight: 700;
     color: var(--text);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .pill {
@@ -390,6 +393,7 @@ function buildPaneStyles(fontFaceCss) {
     color: var(--accent);
     border: 1px solid var(--accent);
     line-height: 1.4;
+    flex-shrink: 0;
   }
 
   .pill.is-off {
@@ -1264,7 +1268,7 @@ export function initContentScript() {
             <img class="mark" src="${BRAND_ICON_DATA_URI}" alt="" width="24" height="24" />
             <div class="title-line">
               <span class="title">Mayek Reader</span>
-              <span class="pill" id="statusPill">On</span>
+              <span class="pill expanded-only" id="statusPill">On</span>
             </div>
           </div>
           <div class="header-actions">
