@@ -8,7 +8,7 @@ Read Manipuri (Meiteilon) websites written in **Meitei Mayek** using everyday **
 
 No technical setup or command-line steps are required.
 
-1. **Add to Chrome:** Open **Meitei Mayek Reader** on the Chrome Web Store, click **Add to Chrome**, then click **Add extension**. A short offline Welcome guide opens once to help you get started.
+1. **Add to Chrome:** Open [**Meitei Mayek Reader on the Chrome Web Store**](https://chromewebstore.google.com/detail/meitei-mayek-reader/jhjdhnhledeglgogjiapmhbimbdjjjpo), click **Add to Chrome**, then click **Add extension**. A short offline Welcome guide opens once to help you get started.
 2. **Pin the icon so you can always see it:**
    - Click the **puzzle-piece icon** in the top-right corner of Chrome.
    - Find **Meitei Mayek Reader** and click the **pin icon** next to it. The green-and-gold icon will stay in your browser's top bar.
@@ -85,7 +85,7 @@ Meitei Mayek Reader requests only the minimum Chrome permissions needed:
 
 ## For Developers (Build from Source)
 
-> Regular users do not need this section. Install from the Chrome Web Store instead.
+> Regular users do not need this section. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/meitei-mayek-reader/jhjdhnhledeglgogjiapmhbimbdjjjpo) instead.
 
 Requires Node.js 18+.
 
