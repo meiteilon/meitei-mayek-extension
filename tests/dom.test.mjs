@@ -46,6 +46,44 @@ test("annotateSubtree renders Replace mode and respects anapStyle options", () =
   }
 });
 
+test("annotateSubtree uses lenient reverse transliteration for webpage text across anapStyle and display modes", () => {
+  const originalHtml = '<p id="p">ꯃꯍꯥꯀꯄꯨ ꯍꯥꯌꯅꯥ ꯉꯃꯈꯤꯗꯦ꯫</p>';
+  const win = createWindow(originalHtml);
+  try {
+    const p = win.document.getElementById("p");
+
+    annotateSubtree(win.document.body, { enabled: true, mode: "replace", longA: true, longAStyle: "aa" }, win.document);
+    const tokensAa = Array.from(p.querySelectorAll('span[data-mayek-reader="replace"]'));
+    assert.deepEqual(
+      tokensAa.map((el) => [el.getAttribute("data-mayek-text"), el.textContent]),
+      [
+        ["ꯃꯍꯥꯀꯄꯨ", "mahaakpu"],
+        ["ꯍꯥꯌꯅꯥ", "haainaa"],
+        ["ꯉꯃꯈꯤꯗꯦ", "ngamkhide"],
+      ]
+    );
+    assert.equal(p.textContent, "mahaakpu haainaa ngamkhide꯫");
+
+    restoreOriginalDOM(win.document);
+    annotateSubtree(win.document.body, { enabled: true, mode: "replace", longA: true, longAStyle: "macron" }, win.document);
+    assert.equal(p.textContent, "mahākpu hāinā ngamkhide꯫");
+
+    restoreOriginalDOM(win.document);
+    annotateSubtree(win.document.body, { enabled: true, mode: "replace", longA: false }, win.document);
+    assert.equal(p.textContent, "mahakpu haina ngamkhide꯫");
+
+    restoreOriginalDOM(win.document);
+    annotateSubtree(win.document.body, { enabled: true, mode: "ruby", longA: true, longAStyle: "aa" }, win.document);
+    const rts = Array.from(p.querySelectorAll("rt.mayek-reader-rt")).map((el) => el.textContent);
+    assert.deepEqual(rts, ["mahaakpu", "haainaa", "ngamkhide"]);
+
+    restoreOriginalDOM(win.document);
+    assert.equal(win.document.body.innerHTML, originalHtml);
+  } finally {
+    win.close();
+  }
+});
+
 test("annotateSubtree supports Ruby, Inline, Hover modes and restoreOriginalDOM restores exact text", () => {
   const originalHtml = "<article><p>ꯃꯩꯇꯩꯂꯣꯟ ꯑꯃꯁꯨꯡ ꯂꯩꯕꯥꯛ꯫</p><p>Plain English paragraph.</p></article>";
 

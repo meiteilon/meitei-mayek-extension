@@ -1,6 +1,6 @@
 {
   "name": "meitei-mayek-extension",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Read Meitei Mayek webpages in English letters with four display modes, a floating bar, and a two-way converter.",
   "license": "Apache-2.0",
@@ -32,7 +32,7 @@
     "package:zip": "npm run build && node scripts/package-zip.mjs"
   },
   "dependencies": {
-    "@meiteilon/meitei-mayek": "^0.2.2"
+    "@meiteilon/meitei-mayek": "^0.3.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

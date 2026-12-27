@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Meitei Mayek Reader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read Meitei Mayek webpages in English letters with four display modes, a movable bar, and a two-way converter.",
   "homepage_url": "https://meiteilon.org",
   "permissions": ["storage", "activeTab", "scripting"],

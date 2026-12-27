@@ -150,6 +150,14 @@ test("integrates with @meiteilon/meitei-mayek across anapStyle variants and roun
   assert.equal(transliterateToLatin("ꯕ꯭ꯔꯤꯇꯤꯁꯅ"), "britisna");
   assert.equal(transliterateToLatin("ꯏꯪ"), "ing");
   assert.equal(transliterateToLatin("ꯏꯪꯂꯤꯁ"), "inglis");
+
+  // Lenient reverse mode (0.3.0+) while keeping default standard mode unchanged.
+  assert.equal(transliterateToLatin("ꯃꯍꯥꯀꯄꯨ"), "mahaakapu");
+  assert.equal(transliterateToLatin("ꯃꯍꯥꯀꯄꯨ", { mode: "lenient" }), "mahaakpu");
+  assert.equal(transliterateToLatin("ꯍꯥꯌꯅꯥ"), "haayanaa");
+  assert.equal(transliterateToLatin("ꯍꯥꯌꯅꯥ", { mode: "lenient" }), "haainaa");
+  assert.equal(transliterateToLatin("ꯉꯃꯈꯤꯗꯦ"), "ngamakhide");
+  assert.equal(transliterateToLatin("ꯉꯃꯈꯤꯗꯦ", { mode: "lenient" }), "ngamkhide");
 });
 
 test("uses @meiteilon/meitei-mayek script helpers for detection and word tokenization", () => {

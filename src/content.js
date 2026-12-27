@@ -104,7 +104,7 @@ export function buildAnnotatedNode(originalText, settings, doc = document) {
       continue;
     }
 
-    const rom = transliterateToLatin(seg.text, { anapStyle });
+    const rom = transliterateToLatin(seg.text, { anapStyle, mode: "lenient" });
     if (!rom) {
       wrapper.appendChild(doc.createTextNode(seg.text));
       continue;
