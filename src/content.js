@@ -1497,6 +1497,7 @@ export function initContentScript() {
         paneEls.scratchMayek.value = val;
         paneEls.scratchLatin.value = transliterateToLatin(val, {
           anapStyle: resolveAnapStyle(currentSettings),
+          mode: "lenient",
         });
         showPaneMismatch("Moved Meitei Mayek text to the box below.");
         updatePaneConverterButtons();
@@ -1535,6 +1536,7 @@ export function initContentScript() {
       paneLastScratchSource = "mayek";
       paneEls.scratchLatin.value = transliterateToLatin(val, {
         anapStyle: resolveAnapStyle(currentSettings),
+        mode: "lenient",
       });
       updatePaneConverterButtons();
     });
@@ -1554,6 +1556,7 @@ export function initContentScript() {
         paneEls.scratchMayek.value = EXAMPLE_MAYEK;
         paneEls.scratchLatin.value = transliterateToLatin(EXAMPLE_MAYEK, {
           anapStyle: resolveAnapStyle(currentSettings),
+          mode: "lenient",
         });
         updatePaneConverterButtons();
       });
@@ -1654,6 +1657,7 @@ export function initContentScript() {
     if (paneLastScratchSource === "mayek" && els.scratchMayek.value) {
       els.scratchLatin.value = transliterateToLatin(els.scratchMayek.value, {
         anapStyle: activeLongA,
+        mode: "lenient",
       });
     }
     updatePaneConverterButtons();

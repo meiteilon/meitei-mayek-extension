@@ -275,13 +275,17 @@ test("bundled dist/content.js handles floating bar minimize, per-page close, mod
     await new Promise((r) => setTimeout(r, 10));
     assert.equal(shadow.getElementById("paneRoot").classList.contains("theme-dark"), true);
 
-    // Floating bar converter auto-routes Meitei Mayek pasted into English letters box
+    // Floating bar converter auto-routes Meitei Mayek pasted into English letters box and uses lenient mode
     const scratchLatin = shadow.getElementById("scratchLatin");
     const scratchMayek = shadow.getElementById("scratchMayek");
     scratchLatin.value = "ꯃꯩꯇꯩꯂꯣꯟ";
     scratchLatin.dispatchEvent(new win.Event("input"));
     assert.equal(scratchMayek.value, "ꯃꯩꯇꯩꯂꯣꯟ");
     assert.equal(scratchLatin.value, "meiteilon");
+
+    scratchMayek.value = "ꯃꯍꯥꯀꯄꯨ ꯍꯥꯌꯅꯥ ꯉꯃꯈꯤꯗꯦ";
+    scratchMayek.dispatchEvent(new win.Event("input"));
+    assert.equal(scratchLatin.value, "mahākpu hāinā ngamkhide");
 
     // Turn Off, then click Beside mode in floating bar -> must automatically re-enable reading!
     shadow.getElementById("paneOffBtn").click();
@@ -421,12 +425,17 @@ test("bundled dist/popup.js supports two tabs, live preview, converter mismatch 
     assert.equal(scratchLatin.value, "meiteilon leibaak");
     assert.equal(win.document.getElementById("copyLatinBtn").disabled, false);
 
-    // Auto-route Meitei Mayek pasted into English letters box
-    scratchLatin.value = "ꯀꯪꯂꯩꯄꯥꯛ";
+    // Auto-route Meitei Mayek pasted into English letters box with lenient reverse mode
+    scratchLatin.value = "ꯃꯍꯥꯀꯄꯨ ꯍꯥꯌꯅꯥ ꯉꯃꯈꯤꯗꯦ";
     scratchLatin.dispatchEvent(new win.Event("input"));
-    assert.equal(scratchMayek.value, "ꯀꯪꯂꯩꯄꯥꯛ");
-    assert.equal(scratchLatin.value, "kangleipaak");
+    assert.equal(scratchMayek.value, "ꯃꯍꯥꯀꯄꯨ ꯍꯥꯌꯅꯥ ꯉꯃꯈꯤꯗꯦ");
+    assert.equal(scratchLatin.value, "mahaakpu haainaa ngamkhide");
     assert.equal(win.document.getElementById("mismatchNotice").hidden, false);
+
+    // Direct Meitei Mayek converter input also uses lenient mode
+    scratchMayek.value = "ꯀꯪꯂꯩꯄꯥꯛ ꯃꯇꯃꯗꯥ";
+    scratchMayek.dispatchEvent(new win.Event("input"));
+    assert.equal(scratchLatin.value, "kangleipaak matamdaa");
 
     // Typing English in Meitei Mayek box offers 1-click fix button
     scratchMayek.value = "leibaak";

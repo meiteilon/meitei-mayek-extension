@@ -126,7 +126,7 @@ function renderModePreview() {
     return;
   }
   const anapStyle = resolveAnapStyle(settings);
-  const rom = transliterateToLatin(PREVIEW_WORD_MAYEK, { anapStyle });
+  const rom = transliterateToLatin(PREVIEW_WORD_MAYEK, { anapStyle, mode: "lenient" });
   modePreview.textContent = "";
 
   if (settings.mode === "replace") {
@@ -250,6 +250,7 @@ function renderUI() {
   if (lastScratchSource === "mayek" && scratchMayek.value) {
     scratchLatin.value = transliterateToLatin(scratchMayek.value, {
       anapStyle: activeLongA,
+      mode: "lenient",
     });
   }
   updateConverterButtons();
@@ -270,6 +271,7 @@ function handleLatinInput() {
     scratchMayek.value = val;
     scratchLatin.value = transliterateToLatin(val, {
       anapStyle: resolveAnapStyle(settings),
+      mode: "lenient",
     });
     showMismatchNotice("Moved Meitei Mayek text to the box below and converted it to English letters.");
     updateConverterButtons();
@@ -316,6 +318,7 @@ function handleMayekInput() {
   lastScratchSource = "mayek";
   scratchLatin.value = transliterateToLatin(val, {
     anapStyle: resolveAnapStyle(settings),
+    mode: "lenient",
   });
   updateConverterButtons();
 }
@@ -642,6 +645,7 @@ if (scratchExampleBtn) {
     scratchMayek.value = EXAMPLE_MAYEK;
     scratchLatin.value = transliterateToLatin(EXAMPLE_MAYEK, {
       anapStyle: resolveAnapStyle(settings),
+      mode: "lenient",
     });
     updateConverterButtons();
   });

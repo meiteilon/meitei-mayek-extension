@@ -70,7 +70,7 @@ function renderDemo() {
       demoBox.appendChild(document.createTextNode(seg.text));
       continue;
     }
-    const rom = transliterateToLatin(seg.text, { anapStyle });
+    const rom = transliterateToLatin(seg.text, { anapStyle, mode: "lenient" });
     if (settings.mode === "replace") {
       const span = document.createElement("span");
       span.className = "demo-replace";
